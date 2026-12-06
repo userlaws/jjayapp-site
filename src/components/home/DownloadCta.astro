@@ -1,5 +1,6 @@
 ---
 import AppStoreButton from '../AppStoreButton.astro';
+import AndroidSoonBadge from '../AndroidSoonBadge.astro';
 ---
 
 <section class="cta" aria-labelledby="cta-title">
@@ -7,14 +8,17 @@ import AppStoreButton from '../AppStoreButton.astro';
     <img class="cta-icon" src="/icon-160.png" alt="" width="160" height="160" />
     <div class="cta-text">
       <h2 id="cta-title">Your campus. In your pocket.</h2>
-      <p class="cta-sub">Download JJAY for free on the App Store.</p>
+      <p class="cta-sub">Download JJAY for free on the App Store. Android is on the way.</p>
     </div>
   </div>
   <div class="cta-action">
-    <AppStoreButton />
+    <div class="cta-badges">
+      <AppStoreButton />
+      <AndroidSoonBadge />
+    </div>
     <p class="cta-meta">
       Free <span aria-hidden="true">•</span> No ads <span aria-hidden="true">•</span> Account optional
-      <span aria-hidden="true">•</span> iOS only
+      <span aria-hidden="true">•</span> Android coming soon
     </p>
   </div>
   <p class="cta-script" aria-hidden="true">See more.<br />Do more.<br />At John Jay.</p>
@@ -76,6 +80,13 @@ import AppStoreButton from '../AppStoreButton.astro';
     gap: 10px;
   }
 
+  .cta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 16px;
+  }
+
   .cta-meta {
     margin: 0;
     font-size: 0.8125rem;
@@ -125,6 +136,10 @@ import AppStoreButton from '../AppStoreButton.astro';
 
     .cta-action {
       align-items: center;
+    }
+
+    .cta-badges {
+      justify-content: center;
     }
 
     .cta-meta {

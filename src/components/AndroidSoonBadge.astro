@@ -1,0 +1,125 @@
+---
+// "Coming soon on Android" badge, sized to sit next to the App Store badge.
+// Not a link: there is no Play Store page yet. Once JJAY is live on Google
+// Play, swap this for the official "Get it on Google Play" badge.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={['badge-android-soon', className]}>
+  <svg class="android-head" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 18.5a9 9 0 0 1 18 0z" fill="#3ddc84"></path>
+    <path
+      d="M7.4 10.9 5.3 7.3M16.6 10.9l2.1-3.6"
+      stroke="#3ddc84"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      fill="none"></path>
+    <circle cx="8.6" cy="15" r="1.15" fill="var(--surface)"></circle>
+    <circle cx="15.4" cy="15" r="1.15" fill="var(--surface)"></circle>
+  </svg>
+  <span class="badge-text">
+    <small>Coming soon on</small>
+    <strong>Android</strong>
+  </span>
+  <span class="new-tag">New</span>
+</span>
+
+<style>
+  .badge-android-soon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 22px 10px 17px;
+    border-radius: var(--radius-btn);
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px dashed rgba(14, 14, 17, 0.28);
+    box-shadow: var(--shadow-card);
+    cursor: default;
+  }
+
+  .android-head {
+    width: 28px;
+    height: 28px;
+    flex: none;
+  }
+
+  .badge-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .badge-text small {
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--text-secondary);
+  }
+
+  .badge-text strong {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* transit-sign style tag hanging off the corner, with a light sweep every few seconds */
+  .new-tag {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    overflow: hidden;
+    padding: 3px 8px 3px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(180deg, #e0ab45 0%, var(--gold) 100%);
+    color: #ffffff;
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    border: 0.5px solid rgba(122, 90, 23, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 3px 8px rgba(122, 90, 23, 0.3);
+    transform: rotate(4deg);
+  }
+
+  .new-tag::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.65) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: new-tag-sweep 4.2s var(--ease-out) 1.2s infinite;
+  }
+
+  @keyframes new-tag-sweep {
+    0% {
+      transform: translateX(-120%);
+    }
+    28%,
+    100% {
+      transform: translateX(120%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .new-tag::after {
+      animation: none;
+      display: none;
+    }
+  }
+</style>

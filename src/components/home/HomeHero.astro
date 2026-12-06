@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import AppStoreButton from '../AppStoreButton.astro';
+import AndroidSoonBadge from '../AndroidSoonBadge.astro';
 import { icons } from './features';
 
 // Real capture of the Today tab from the app running in the iOS Simulator
@@ -52,7 +53,10 @@ const callouts = [
       happening around campus.
     </p>
     <div class="hero-actions fade-up" style="animation-delay: 120ms">
-      <AppStoreButton />
+      <div class="hero-badges">
+        <AppStoreButton />
+        <AndroidSoonBadge />
+      </div>
       <a class="hero-changelog t-learn" href="/changelog"
         >What’s new
         <span class="t-learn-chevron"
@@ -74,7 +78,7 @@ const callouts = [
     </div>
     <p class="hero-meta fade-up" style="animation-delay: 160ms">
       Free <span aria-hidden="true">•</span> No ads <span aria-hidden="true">•</span> Account optional
-      <span aria-hidden="true">•</span> iOS only
+      <span aria-hidden="true">•</span> Android coming soon
     </p>
   </div>
 
@@ -191,6 +195,13 @@ const callouts = [
     flex-wrap: wrap;
     gap: 20px;
     margin: 1.75rem 0 1.125rem;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: inherit;
+    gap: 14px 16px;
   }
 
   .hero-changelog {
