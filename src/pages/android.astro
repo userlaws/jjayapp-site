@@ -1,44 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
 
-// Google Play only lets people on the tester list install a closed test, so the
-// list is a Google Group anyone can join. Joining the group is step 1; the
-// Play opt-in page is step 2. Both links only work on the Google account the
-// person uses on their Android phone.
+// While JJAY is a closed test on Google Play, only people on the tester list can
+// see it, and the list is a Google Group anyone can join. So: step 1 joins the
+// group, step 2 is Play's opt-in page, which has its own "Download it on Google
+// Play" button after you accept. People who already did both use the shortcut.
+// When the app goes public, replace this page with a plain Google Play link.
 const GROUP_URL = 'https://groups.google.com/g/jjay-android-beta';
 const OPT_IN_URL = 'https://play.google.com/apps/testing/com.jjay.campus';
 const STORE_URL = 'https://play.google.com/store/apps/details?id=com.jjay.campus';
 
 const steps = [
   {
-    title: 'Join the beta group',
-    body: 'Open the JJAY Android Beta group and tap Join group. Use the same Google account that’s on your Android phone. The group never emails you.',
-    cta: 'Join the group',
+    title: 'Join the list',
+    body: 'Tap below, then tap Join group. Use the Google account that’s on your phone.',
+    cta: 'Join the list',
     href: GROUP_URL,
   },
   {
-    title: 'Become a tester',
-    body: 'Open the Google Play testing page and tap Become a tester. It can take a few minutes after joining the group before this works.',
-    cta: 'Become a tester',
+    title: 'Get the app',
+    body: 'Tap below, tap Become a tester, then tap Download it on Google Play.',
+    cta: 'Get the app',
     href: OPT_IN_URL,
-  },
-  {
-    title: 'Install JJAY',
-    body: 'Install JJAY Campus Companion from Google Play like any other app. Updates arrive through the Play Store automatically.',
-    cta: 'Open Google Play',
-    href: STORE_URL,
   },
 ];
 ---
 
 <Base
   title="Get JJAY on Android — JJAY Campus Companion"
-  description="JJAY Campus Companion is in beta on Android. Join the beta group, become a tester on Google Play, and install the app in three steps."
+  description="JJAY Campus Companion is on Android in early access. Join the list and get the app from Google Play in two taps."
 >
   <h1>Get JJAY on Android</h1>
   <p class="lede">
-    JJAY is in beta on Google Play. It’s free and takes about a minute to set up. You need an Android
-    phone running Android 7 or newer.
+    JJAY for Android is free and in early access. Until it’s public on Google Play, Google asks you
+    to join our list first. It takes two taps.
   </p>
 
   <ol class="beta-steps">
@@ -61,18 +56,21 @@ const steps = [
     }
   </ol>
 
-  <h2>Please stay in for two weeks</h2>
-  <p>
-    Google opens an app to everyone only after enough testers stay in the beta for 14 days. If you
-    can, keep JJAY installed and stay opted in for at least two weeks. You don’t have to do anything
-    else.
+  <p class="beta-shortcut">
+    Already did this? <a href={STORE_URL} target="_blank" rel="noopener">Open JJAY on Google Play</a>
   </p>
 
-  <h2>Something not working?</h2>
+  <h2>Keep it for two weeks</h2>
   <p>
-    If the testing page says the app isn’t available, check that you joined the group with the same
-    Google account that’s signed in to the Play Store on your phone. Still stuck? Email
-    <a href="mailto:support@jjayapp.com">support@jjayapp.com</a>.
+    Google makes JJAY public for everyone once enough people keep it for 14 days. If you can, keep
+    the app installed and stay on the list for two weeks. That’s all.
+  </p>
+
+  <h2>Not working?</h2>
+  <p>
+    If Google Play says the app isn’t available, make sure you joined the list with the same Google
+    account your phone uses, then wait a few minutes and try step 2 again. You need Android 7 or
+    newer. Still stuck? Email <a href="mailto:support@jjayapp.com">support@jjayapp.com</a>.
   </p>
 </Base>
 
@@ -80,7 +78,7 @@ const steps = [
   .beta-steps {
     display: grid;
     gap: 16px;
-    margin: 32px 0 40px;
+    margin: 32px 0 20px;
     padding: 0;
     list-style: none;
   }
@@ -129,5 +127,10 @@ const steps = [
 
   .beta-step-cta:active {
     transform: scale(0.97);
+  }
+
+  .beta-shortcut {
+    margin: 0 0 40px;
+    color: var(--text-secondary);
   }
 </style>
