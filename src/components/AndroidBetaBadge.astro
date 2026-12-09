@@ -45,6 +45,11 @@ const { class: className } = Astro.props;
     transition: transform 160ms var(--ease-out);
   }
 
+  /* on Android phones, lead with this badge */
+  :global(.is-android) .badge-android-beta {
+    order: -1;
+  }
+
   .badge-android-beta:active {
     transform: scale(0.97);
   }

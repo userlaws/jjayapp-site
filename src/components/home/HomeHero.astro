@@ -42,6 +42,11 @@ const callouts = [
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
+    <a class="android-news fade-up" href="/android">
+      <span class="android-news-tag">New</span>
+      JJAY is now on Android
+      <span class="android-news-cta"><span class="android-news-cta-words">Get early access </span><span aria-hidden="true">→</span></span>
+    </a>
     <p class="eyebrow fade-up">Classes <span aria-hidden="true">•</span> Events <span aria-hidden="true">•</span> Campus <span aria-hidden="true">•</span> All together</p>
     <h1 id="hero-title" class="fade-up" style="animation-delay: 40ms">
       Everything John Jay,<br /><span class="accent">in one place.</span>
@@ -152,6 +157,66 @@ const callouts = [
 
   .hero-copy {
     max-width: 560px;
+  }
+
+  /* "JJAY is now on Android" announcement pill above the eyebrow */
+  .android-news {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 0 0 1.25rem;
+    padding: 6px 14px 6px 6px;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    border: 1px solid var(--home-hairline);
+    box-shadow: var(--shadow-card);
+    color: var(--home-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .android-news:active {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .android-news:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  .android-news-tag {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: #3ddc84;
+    color: #0e0e11;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .android-news-cta {
+    color: var(--home-blue);
+  }
+
+  /* keep the pill on one line on phones: drop the words, keep the arrow */
+  @media (max-width: 480px) {
+    .android-news {
+      flex-wrap: nowrap;
+    }
+
+    .android-news-cta-words {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
   }
 
   .eyebrow {
