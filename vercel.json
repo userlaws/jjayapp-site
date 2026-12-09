@@ -6,5 +6,10 @@
         { "key": "Content-Type", "value": "application/json" }
       ]
     }
+  ],
+  "rewrites": [
+    { "source": "/o/:id", "destination": "/api/share?k=o&id=:id" },
+    { "source": "/e/:id", "destination": "/api/share?k=e&id=:id" },
+    { "source": "/p/:id", "destination": "/api/share?k=p&id=:id" }
   ]
 }
