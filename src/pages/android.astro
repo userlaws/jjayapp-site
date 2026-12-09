@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Google Play only lets people on the tester list install a closed test, so the
+// list is a Google Group anyone can join. Joining the group is step 1; the
+// Play opt-in page is step 2. Both links only work on the Google account the
+// person uses on their Android phone.
+const GROUP_URL = 'https://groups.google.com/g/jjay-android-beta';
+const OPT_IN_URL = 'https://play.google.com/apps/testing/com.jjay.campus';
+const STORE_URL = 'https://play.google.com/store/apps/details?id=com.jjay.campus';
+
+const steps = [
+  {
+    title: 'Join the beta group',
+    body: 'Open the JJAY Android Beta group and tap Join group. Use the same Google account that’s on your Android phone. The group never emails you.',
+    cta: 'Join the group',
+    href: GROUP_URL,
+  },
+  {
+    title: 'Become a tester',
+    body: 'Open the Google Play testing page and tap Become a tester. It can take a few minutes after joining the group before this works.',
+    cta: 'Become a tester',
+    href: OPT_IN_URL,
+  },
+  {
+    title: 'Install JJAY',
+    body: 'Install JJAY Campus Companion from Google Play like any other app. Updates arrive through the Play Store automatically.',
+    cta: 'Open Google Play',
+    href: STORE_URL,
+  },
+];
+---
+
+<Base
+  title="Get JJAY on Android — JJAY Campus Companion"
+  description="JJAY Campus Companion is in beta on Android. Join the beta group, become a tester on Google Play, and install the app in three steps."
+>
+  <h1>Get JJAY on Android</h1>
+  <p class="lede">
+    JJAY is in beta on Google Play. It’s free and takes about a minute to set up. You need an Android
+    phone running Android 7 or newer.
+  </p>
+
+  <ol class="beta-steps">
+    {
+      steps.map((step, i) => (
+        <li class="beta-step card">
+          <span class="beta-step-num" aria-hidden="true">
+            {i + 1}
+          </span>
+          <div class="beta-step-body">
+            <h2>{step.title}</h2>
+            <p>{step.body}</p>
+            <a class="beta-step-cta" href={step.href} target="_blank" rel="noopener">
+              {step.cta}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2>Please stay in for two weeks</h2>
+  <p>
+    Google opens an app to everyone only after enough testers stay in the beta for 14 days. If you
+    can, keep JJAY installed and stay opted in for at least two weeks. You don’t have to do anything
+    else.
+  </p>
+
+  <h2>Something not working?</h2>
+  <p>
+    If the testing page says the app isn’t available, check that you joined the group with the same
+    Google account that’s signed in to the Play Store on your phone. Still stuck? Email
+    <a href="mailto:support@jjayapp.com">support@jjayapp.com</a>.
+  </p>
+</Base>
+
+<style>
+  .beta-steps {
+    display: grid;
+    gap: 16px;
+    margin: 32px 0 40px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .beta-step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .beta-step-num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #3ddc84;
+    color: #0e0e11;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+  }
+
+  .beta-step-body h2 {
+    margin: 4px 0 6px;
+    font-size: 1.25rem;
+  }
+
+  .beta-step-body p {
+    margin: 0 0 14px;
+  }
+
+  .beta-step-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    color: var(--surface);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .beta-step-cta:active {
+    transform: scale(0.97);
+  }
+</style>

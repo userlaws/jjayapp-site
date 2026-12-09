@@ -1,7 +1,8 @@
 ---
-// "Coming soon on Android" badge, sized to sit next to the App Store badge.
-// Not a link: there is no Play Store page yet. Once JJAY is live on Google
-// Play, swap this for the official "Get it on Google Play" badge.
+// "Join the beta on Android" badge, sized to sit next to the App Store badge.
+// Links to /android, which walks people through joining the Google Play test.
+// Once JJAY is public on Google Play, swap this for the official
+// "Get it on Google Play" badge pointing at the store listing.
 interface Props {
   class?: string;
 }
@@ -9,7 +10,7 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<span class:list={['badge-android-soon', className]}>
+<a class:list={['badge-android-beta', className]} href="/android">
   <svg class="android-head" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M3 18.5a9 9 0 0 1 18 0z" fill="#3ddc84"></path>
     <path
@@ -22,14 +23,14 @@ const { class: className } = Astro.props;
     <circle cx="15.4" cy="15" r="1.15" fill="var(--surface)"></circle>
   </svg>
   <span class="badge-text">
-    <small>Coming soon on</small>
+    <small>Join the beta on</small>
     <strong>Android</strong>
   </span>
   <span class="new-tag">New</span>
-</span>
+</a>
 
 <style>
-  .badge-android-soon {
+  .badge-android-beta {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -38,9 +39,20 @@ const { class: className } = Astro.props;
     border-radius: var(--radius-btn);
     background: var(--surface);
     color: var(--ink);
-    border: 1px dashed rgba(14, 14, 17, 0.28);
+    border: 1px solid rgba(14, 14, 17, 0.14);
     box-shadow: var(--shadow-card);
-    cursor: default;
+    text-decoration: none;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .badge-android-beta:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .badge-android-beta:hover {
+      transform: translateY(-1px);
+    }
   }
 
   .android-head {
