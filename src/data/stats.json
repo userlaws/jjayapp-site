@@ -1,0 +1,39 @@
+{
+  "_comment": "Snapshot shown when /api/stats can't reach Supabase, plus store numbers that only exist in the Apple/Google/Expo dashboards. Update by hand from those dashboards; see README 'Numbers'.",
+  "asOf": "2026-12-10",
+  "live": {
+    "students": 151,
+    "weekly_active_students": 11,
+    "monthly_active_students": 19,
+    "professors": 857,
+    "rmp_ratings_summarized": 29232,
+    "student_reviews": 0,
+    "events": 12,
+    "opportunities_live": 12,
+    "chat_messages": 3,
+    "weekly_active_devices": null,
+    "monthly_active_devices": null,
+    "screens_viewed_30d": null,
+    "shares_30d": null
+  },
+  "store": {
+    "asOf": "2026-12-08",
+    "appStoreFirstTimeDownloads": 366,
+    "appStoreImpressions": 3679,
+    "appStoreProductPageViews": 843,
+    "appStoreSessionsOptIn": 779,
+    "expoUpdateMonthlyActiveDevices": { "2026-11": 16, "2026-12-to-date": 31 },
+    "playClosedTestTesters": 1
+  },
+  "monthly": [
+    { "month": "2026-04", "downloads": 49, "signups": 12 },
+    { "month": "2026-05", "downloads": 42, "signups": 9 },
+    { "month": "2026-06", "downloads": 31, "signups": 12 },
+    { "month": "2026-07", "downloads": 28, "signups": 15 },
+    { "month": "2026-08", "downloads": 116, "signups": 57 },
+    { "month": "2026-09", "downloads": 64, "signups": 36 },
+    { "month": "2026-10", "downloads": 14, "signups": 8 },
+    { "month": "2026-11", "downloads": 12, "signups": 1 },
+    { "month": "2026-12", "downloads": 10, "signups": 3 }
+  ]
+}

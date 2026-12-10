@@ -53,6 +53,23 @@ The body is the release notes. Write them in user-facing language — commit sha
 ids, and internal names belong in frontmatter only, never in the body. Entries are sorted
 newest-first by `date`.
 
+## Numbers
+
+The homepage "By the numbers" band and `/numbers` read `/api/stats`, which calls the
+`public_stats()` function in Supabase (aggregate counts only) and caches the answer for an hour.
+It needs `SUPABASE_ANON_KEY` in Vercel, the same key the share pages use; without it, or before
+the JJay-app migration that adds `public_stats()` is applied, the pages show the snapshot in
+`src/data/stats.json`.
+
+Store numbers aren't available to the site, so `src/data/stats.json` → `store` and `monthly` are
+copied by hand:
+
+- **App Store**: App Store Connect → JJAY → Analytics → Metrics, range Apr 1 → today, Months.
+  First-Time Downloads, Impressions, Product Page Views.
+- **Sign-ups per month**: `select to_char(date_trunc('month', created_at), 'YYYY-MM'), count(*) from auth.users group by 1 order by 1;`
+  (read-only, via `npx --yes supabase@3 db query --remote --read-only`).
+- Bump `store.asOf` and `asOf`, rebuild, deploy.
+
 ## Screenshots
 
 The home page uses two kinds of app imagery:

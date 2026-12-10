@@ -1,0 +1,343 @@
+---
+// jjayapp.com/numbers: the fuller set of numbers, for pitches and press.
+// Build-time values come from src/data/stats.json; the script swaps in live
+// app numbers from /api/stats when it answers.
+import Base from '../layouts/Base.astro';
+import stats from '../data/stats.json';
+import { roundedPlus, exact, monthLabel } from '../lib/stats';
+
+type Tile = { key: string; value: number | null; label: string; fmt: 'plus' | 'exact'; note?: string };
+
+const groups: { title: string; tiles: Tile[] }[] = [
+  {
+    title: 'Students',
+    tiles: [
+      { key: 'students', value: stats.live.students, label: 'signed up with a CUNY email', fmt: 'plus' },
+      { key: 'monthly_active_students', value: stats.live.monthly_active_students, label: 'signed-in students active in the last 30 days', fmt: 'exact' },
+      { key: 'weekly_active_students', value: stats.live.weekly_active_students, label: 'signed-in students active in the last 7 days', fmt: 'exact' },
+      { key: 'monthly_active_devices', value: stats.live.monthly_active_devices, label: 'devices that opened the app in the last 30 days', fmt: 'exact', note: 'counts guests too' },
+    ],
+  },
+  {
+    title: 'App Store',
+    tiles: [
+      { key: 'store:appStoreFirstTimeDownloads', value: stats.store.appStoreFirstTimeDownloads, label: 'first-time downloads', fmt: 'plus' },
+      { key: 'store:appStoreImpressions', value: stats.store.appStoreImpressions, label: 'times JJAY was shown in the App Store', fmt: 'plus' },
+      { key: 'store:appStoreProductPageViews', value: stats.store.appStoreProductPageViews, label: 'product page views', fmt: 'plus' },
+    ],
+  },
+  {
+    title: 'In the app',
+    tiles: [
+      { key: 'professors', value: stats.live.professors, label: 'John Jay professors with ratings and stats', fmt: 'exact' },
+      { key: 'rmp_ratings_summarized', value: stats.live.rmp_ratings_summarized, label: 'RateMyProfessors ratings summarized', fmt: 'plus' },
+      { key: 'opportunities_live', value: stats.live.opportunities_live, label: 'jobs, internships and scholarships open now', fmt: 'exact' },
+      { key: 'screens_viewed_30d', value: stats.live.screens_viewed_30d, label: 'screens opened in the last 30 days', fmt: 'plus' },
+      { key: 'shares_30d', value: stats.live.shares_30d, label: 'links shared from the app in the last 30 days', fmt: 'exact' },
+    ],
+  },
+];
+
+const fmt = (t: Tile) => (t.value == null ? '' : t.fmt === 'plus' ? roundedPlus(t.value) : exact(t.value));
+const maxMonthly = Math.max(...stats.monthly.flatMap((m) => [m.downloads, m.signups]));
+const storeAsOf = new Date(`${stats.store.asOf}T12:00:00Z`).toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Base
+  title="JJAY by the numbers — JJAY Campus Companion"
+  description="How many John Jay students use JJAY Campus Companion: sign-ups, active students, App Store downloads, and what's in the app. Updated every hour."
+>
+  <h1>JJAY by the numbers</h1>
+  <p class="lede">
+    Real counts from the app, refreshed every hour. App Store numbers are copied from App Store
+    Connect and were last updated {storeAsOf}.
+  </p>
+  <p class="muted small" id="numbers-status">Showing the last saved numbers.</p>
+
+  {
+    groups.map((g) => (
+      <section class="ng" aria-label={g.title}>
+        <h2>{g.title}</h2>
+        <ul class="ng-grid">
+          {g.tiles.map((t) => (
+            <li class="ng-tile" hidden={t.value == null} data-tile={t.key}>
+              <span class="ng-value" data-stat={t.key} data-fmt={t.fmt}>
+                {fmt(t)}
+              </span>
+              <span class="ng-label">{t.label}</span>
+              {t.note && <span class="ng-note">{t.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <section class="ng" aria-labelledby="monthly-title">
+    <h2 id="monthly-title">Downloads and sign-ups by month</h2>
+    <div class="chart" role="img" aria-label="Bar chart of App Store downloads and sign-ups per month, 2026. The table below has the same numbers.">
+      <div class="chart-legend" aria-hidden="true">
+        <span><i class="sw sw-dl"></i>App Store downloads</span>
+        <span><i class="sw sw-su"></i>Sign-ups</span>
+      </div>
+      <div class="chart-bars" aria-hidden="true">
+        {
+          stats.monthly.map((m) => (
+            <div class="chart-col">
+              <div class="chart-pair">
+                <div class="bar bar-dl" style={`height:${(m.downloads / maxMonthly) * 100}%`}>
+                  <span>{m.downloads}</span>
+                </div>
+                <div class="bar bar-su" style={`height:${(m.signups / maxMonthly) * 100}%`}>
+                  <span>{m.signups}</span>
+                </div>
+              </div>
+              <span class="chart-x">{monthLabel(m.month)}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <details class="chart-table">
+      <summary>Show as a table</summary>
+      <table>
+        <thead>
+          <tr><th scope="col">Month (2026)</th><th scope="col">App Store downloads</th><th scope="col">Sign-ups</th></tr>
+        </thead>
+        <tbody>
+          {stats.monthly.map((m) => (
+            <tr><td>{monthLabel(m.month)}</td><td>{m.downloads}</td><td>{m.signups}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+    <p class="muted small">December is month to date. The jump in August is the start of the fall semester.</p>
+  </section>
+
+  <section class="ng">
+    <h2>How these are counted</h2>
+    <ul>
+      <li><strong>Students</strong> are accounts made with a CUNY email. Guests aren't counted.</li>
+      <li>
+        <strong>Active students</strong> are signed-in accounts whose app was opened in that window.
+        Students who browse without an account aren't in this number.
+      </li>
+      <li>
+        <strong>Devices</strong> and <strong>screens opened</strong> come from the app's anonymous
+        usage counts: a random ID per install, never an account or a name. People can turn them off
+        in Profile. See the <a href="/privacy">privacy policy</a>.
+      </li>
+      <li>
+        <strong>App Store</strong> numbers are Apple's, from App Store Connect, since launch in April
+        2026. Android is in Google Play early access and isn't included yet.
+      </li>
+      <li>
+        <strong>Ratings summarized</strong> is the number of RateMyProfessors ratings behind the
+        professor stats shown in the app.
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import { roundedPlus, exact } from '../lib/stats';
+
+  const status = document.getElementById('numbers-status');
+  const refresh = async () => {
+    try {
+      const res = await fetch('/api/stats');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.source !== 'live') return;
+      document.querySelectorAll<HTMLElement>('[data-stat]').forEach((el) => {
+        const raw = el.dataset.stat!;
+        const [scope, key] = raw.includes(':') ? raw.split(':') : ['live', raw];
+        const value = data[scope]?.[key];
+        if (typeof value !== 'number') return;
+        el.textContent = el.dataset.fmt === 'plus' ? roundedPlus(value) : exact(value);
+        const tile = el.closest<HTMLElement>('[data-tile]');
+        if (tile) tile.hidden = false;
+      });
+      if (status && data.generatedAt) {
+        const at = new Date(data.generatedAt);
+        status.textContent = `Live numbers as of ${at.toLocaleString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZone: 'America/New_York',
+        })} ET.`;
+      }
+    } catch {
+      // keep the build-time snapshot
+    }
+  };
+  void refresh();
+</script>
+
+<style>
+  .ng {
+    margin-top: 2.5rem;
+  }
+
+  .ng-grid {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+  }
+
+  .ng-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    border-radius: 18px;
+    background: #fff;
+    border: 0.5px solid rgba(40, 87, 164, 0.12);
+    box-shadow: var(--shadow-card);
+  }
+
+  .ng-tile[hidden] {
+    display: none;
+  }
+
+  .ng-value {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 780;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: #2b6be3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ng-label {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--text-secondary);
+  }
+
+  .ng-note {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    opacity: 0.8;
+  }
+
+  .chart {
+    margin-top: 1rem;
+    padding: 20px 20px 12px;
+    border-radius: 18px;
+    background: #fff;
+    border: 0.5px solid rgba(40, 87, 164, 0.12);
+    box-shadow: var(--shadow-card);
+  }
+
+  .chart-legend {
+    display: flex;
+    gap: 18px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sw {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+
+  .sw-dl,
+  .bar-dl {
+    background: #2b6be3;
+  }
+
+  .sw-su,
+  .bar-su {
+    background: #9cbcf3;
+  }
+
+  .chart-bars {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+    height: 220px;
+    margin-top: 28px;
+  }
+
+  .chart-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .chart-pair {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    border-bottom: 1px solid rgba(17, 17, 20, 0.12);
+  }
+
+  .bar {
+    position: relative;
+    width: min(18px, 40%);
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .bar span {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-bottom: 3px;
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+  }
+
+  .chart-x {
+    padding-top: 6px;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+
+  .chart-table {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .chart-table table {
+    margin-top: 0.5rem;
+    border-collapse: collapse;
+  }
+
+  .chart-table th,
+  .chart-table td {
+    padding: 4px 14px 4px 0;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 520px) {
+    .bar span {
+      display: none;
+    }
+  }
+</style>
