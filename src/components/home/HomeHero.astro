@@ -81,6 +81,12 @@ const callouts = [
         ></a
       >
     </div>
+    <a class="hero-howto fade-up" style="animation-delay: 140ms" href="/android#how-to">
+      <span class="hero-howto-play" aria-hidden="true"
+        ><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"></path></svg
+      ></span>
+      How to install on Android <span class="hero-howto-len">26-sec video</span>
+    </a>
     <p class="hero-meta fade-up" style="animation-delay: 160ms">
       Free <span aria-hidden="true">•</span> No ads <span aria-hidden="true">•</span> Account optional
       <span aria-hidden="true">•</span> Android early access
@@ -275,6 +281,52 @@ const callouts = [
     gap: 2px;
     font-weight: 500;
     text-decoration: none;
+  }
+
+  .hero-howto {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: -0.25rem 0 0.875rem;
+    color: var(--home-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .hero-howto-play {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #3ddc84;
+    color: #0e0e11;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .hero-howto-play svg {
+    margin-left: 1px;
+  }
+
+  .hero-howto-len {
+    color: var(--text-tertiary);
+    font-weight: 500;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero-howto:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-howto:hover .hero-howto-play {
+      transform: scale(1.08);
+    }
+  }
+
+  .hero-howto:active .hero-howto-play {
+    transform: scale(0.94);
   }
 
   .hero-meta {
