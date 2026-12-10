@@ -8,8 +8,8 @@ import DownloadCta from '../components/home/DownloadCta.astro';
 ---
 
 <Base
-  title="JJAY Campus Companion — the app for John Jay students"
-  description="Classes, campus events, facilities, and professor reviews for John Jay College — in one free app for iPhone and Android."
+  title="JJAY Campus Companion — the John Jay app, now on Android and iPhone"
+  description="The free app for John Jay College students, now on Android (Google Play early access) and iPhone. Classes, professor ratings, campus events, building hours, and deadlines in one place."
   wide
 >
   <script
@@ -17,16 +17,32 @@ import DownloadCta from '../components/home/DownloadCta.astro';
     type="application/ld+json"
     set:html={JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'MobileApplication',
-      name: 'JJAY Campus Companion',
-      operatingSystem: 'iOS',
-      applicationCategory: 'EducationApplication',
-      description:
-        'Classes, campus events, building hours, and professor reviews for John Jay College students — in one free iOS app.',
-      url: 'https://jjayapp.com',
-      image: 'https://jjayapp.com/icon-180.png',
-      installUrl: 'https://apps.apple.com/app/id6761637912',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      '@graph': [
+        {
+          '@type': 'MobileApplication',
+          name: 'JJAY Campus Companion',
+          operatingSystem: 'Android',
+          applicationCategory: 'EducationApplication',
+          description:
+            'Classes, professor ratings, campus events, building hours, and deadlines for John Jay College students — free on Android in early access on Google Play.',
+          url: 'https://jjayapp.com/android',
+          image: 'https://jjayapp.com/icon-180.png',
+          installUrl: 'https://play.google.com/store/apps/details?id=com.jjay.campus',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        },
+        {
+          '@type': 'MobileApplication',
+          name: 'JJAY Campus Companion',
+          operatingSystem: 'iOS',
+          applicationCategory: 'EducationApplication',
+          description:
+            'Classes, professor ratings, campus events, building hours, and deadlines for John Jay College students — free on the App Store.',
+          url: 'https://jjayapp.com',
+          image: 'https://jjayapp.com/icon-180.png',
+          installUrl: 'https://apps.apple.com/app/id6761637912',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        },
+      ],
     })}
   />
 

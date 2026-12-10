@@ -41,7 +41,7 @@ const nav = [
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="JJAY Campus Companion — one app for John Jay students, free on the App Store"
+      content="JJAY Campus Companion — one app for John Jay students, now on Android and iPhone"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -51,9 +51,14 @@ const nav = [
     <meta name="theme-color" content="#FFFFFF" />
     <meta name="generator" content={Astro.generator} />
     <script is:inline>
-      // Tag Android visitors before first paint so the page can lead with the
-      // Android download instead of the App Store, with no flash of the wrong order.
-      if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');
+      // Tag the visitor's platform before first paint, with no flash of the wrong version.
+      // Android phones and desktops get the Android-first page (Android is the news);
+      // iPhones and iPads get the App Store-first version.
+      (function () {
+        var ua = navigator.userAgent, c = document.documentElement.classList;
+        if (/Android/i.test(ua)) c.add('is-android');
+        else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-ios');
+      })();
     </script>
     <slot name="head" />
   </head>

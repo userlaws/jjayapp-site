@@ -28,9 +28,26 @@ const steps = [
 ---
 
 <Base
-  title="Get JJAY on Android — JJAY Campus Companion"
-  description="JJAY Campus Companion is on Android in early access. Join the list and get the app from Google Play in a couple of minutes."
+  title="JJAY for Android — the John Jay College app on Google Play"
+  description="Get JJAY Campus Companion on your Android phone: the free app for John Jay College students, in early access on Google Play. Join the list and install it in a couple of minutes, with a 26-second video that shows how."
 >
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'MobileApplication',
+      name: 'JJAY Campus Companion',
+      operatingSystem: 'Android',
+      applicationCategory: 'EducationApplication',
+      description:
+        'Classes, professor ratings, campus events, building hours, and deadlines for John Jay College students. Free, no ads, in early access on Google Play.',
+      url: 'https://jjayapp.com/android',
+      image: 'https://jjayapp.com/icon-180.png',
+      installUrl: STORE_URL,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}
+  />
   <h1>Get JJAY on Android</h1>
   <p class="lede">
     JJAY for Android is free and in early access. Until it’s public on Google Play, Google asks you
