@@ -60,6 +60,9 @@ const nav = [
         else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-ios');
       })();
     </script>
+    <!-- Vercel Web Analytics: cookieless page-visit counts (Enable it under the
+         project's Analytics tab; until then this request just 404s). -->
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
     <slot name="head" />
   </head>
   <body>
@@ -103,6 +106,7 @@ const nav = [
         <nav class="footer-nav" aria-label="Footer">
           <a href="/changelog">Changelog</a>
           <a href="/support">Support</a>
+          <a href="/numbers">Numbers</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="mailto:support@jjayapp.com">support@jjayapp.com</a>
