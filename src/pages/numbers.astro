@@ -160,8 +160,9 @@ const storeAsOf = new Date(`${stats.store.asOf}T12:00:00Z`).toLocaleDateString('
         const value = data[scope]?.[key];
         if (typeof value !== 'number') return;
         el.textContent = el.dataset.fmt === 'plus' ? roundedPlus(value) : exact(value);
+        // Usage-count tiles start hidden; show them once there's something to count.
         const tile = el.closest<HTMLElement>('[data-tile]');
-        if (tile) tile.hidden = false;
+        if (tile && tile.hidden && value > 0) tile.hidden = false;
       });
       if (status && data.generatedAt) {
         const at = new Date(data.generatedAt);
