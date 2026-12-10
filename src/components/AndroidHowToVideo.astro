@@ -1,0 +1,72 @@
+---
+// 26-second how-to: the real install flow on a Galaxy phone, cut from two screen
+// recordings (tester's name covered). 720×900 H.264 + AAC, ~4 MB, in public/video.
+// Source and rebuild steps: JJay-app/docs/promo/tutorial.swift.
+// It loads nothing until it scrolls into view, then plays muted on a loop.
+// Tap to get controls and sound.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['howto-video', className]}>
+  <video
+    src="/video/android-how-to.mp4"
+    poster="/video/android-how-to.jpg"
+    width="720"
+    height="900"
+    muted
+    loop
+    playsinline
+    controls
+    preload="none"
+    aria-label="Video: how to install JJAY on Android in four steps"
+    data-autoplay-in-view
+  ></video>
+</div>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay-in-view]').forEach((v) => {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    // A pause while the video is on screen came from the viewer: stop autoplaying.
+    // The 'pause' event arrives after pause() returns, so judge by visibility, not a flag.
+    let inView = false;
+    let userPaused = false;
+    v.addEventListener('pause', () => {
+      if (inView && !document.hidden) userPaused = true;
+    });
+    v.addEventListener('play', () => {
+      userPaused = false;
+    });
+    new IntersectionObserver(
+      ([e]) => {
+        inView = e.isIntersecting;
+        if (inView && !userPaused) v.play().catch(() => {});
+        else if (!inView && !v.paused) v.pause();
+      },
+      { threshold: 0.35 },
+    ).observe(v);
+  });
+</script>
+
+<style>
+  .howto-video {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #07080c;
+    box-shadow:
+      0 2px 6px rgba(7, 8, 12, 0.18),
+      0 24px 60px -18px rgba(43, 107, 227, 0.45);
+  }
+
+  .howto-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
