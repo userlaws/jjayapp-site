@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AndroidHowToVideo from '../components/AndroidHowToVideo.astro';
 
 // While JJAY is a closed test on Google Play, only people on the tester list can
 // see it, and the list is a Google Group anyone can join. So: step 1 joins the
@@ -36,6 +37,11 @@ const steps = [
     to join our list first. It takes a couple of minutes.
   </p>
 
+  <figure class="beta-video">
+    <AndroidHowToVideo />
+    <figcaption>The whole thing in 26 seconds.</figcaption>
+  </figure>
+
   <ol class="beta-steps">
     {
       steps.map((step, i) => (
@@ -66,7 +72,7 @@ const steps = [
     the app installed and stay on the list for two weeks. That’s all.
   </p>
 
-  <h2>Not working?</h2>
+  <h2 id="not-working">Not working?</h2>
   <p>
     Right after you become a tester, Google Play can say “Can’t download” or “The item you were
     attempting to purchase could not be found.” That’s Google still adding you, and it can take up to
@@ -80,6 +86,22 @@ const steps = [
 </Base>
 
 <style>
+  .beta-video {
+    max-width: 360px;
+    margin: 28px auto 8px;
+  }
+
+  .beta-video figcaption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+  }
+
+  #not-working {
+    scroll-margin-top: 96px;
+  }
+
   .beta-steps {
     display: grid;
     gap: 16px;
