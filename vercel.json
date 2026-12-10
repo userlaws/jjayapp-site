@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/stats.js": { "includeFiles": "src/data/stats.json" }
+  },
   "headers": [
     {
       "source": "/.well-known/apple-app-site-association",
