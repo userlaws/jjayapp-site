@@ -13,13 +13,13 @@ const STORE_URL = 'https://play.google.com/store/apps/details?id=com.jjay.campus
 const steps = [
   {
     title: 'Join the list',
-    body: 'Tap below, sign in if Google asks, then tap Join group. Use the same Google account as your Play Store.',
+    body: 'Tap below and sign in with the Google account your Play Store uses. Tap Join group, then Join group again in the box that opens. You’re in when the Join group button disappears.',
     cta: 'Join the list',
     href: GROUP_URL,
   },
   {
     title: 'Get the app',
-    body: 'Tap below, tap Become a tester, then tap Download it on Google Play.',
+    body: 'Tap below, tap Become a tester, then tap Download it on Google Play. If Play says it can’t download yet, wait and try again. Google can take up to an hour to add you.',
     cta: 'Get the app',
     href: OPT_IN_URL,
   },
@@ -28,12 +28,12 @@ const steps = [
 
 <Base
   title="Get JJAY on Android — JJAY Campus Companion"
-  description="JJAY Campus Companion is on Android in early access. Join the list and get the app from Google Play in two taps."
+  description="JJAY Campus Companion is on Android in early access. Join the list and get the app from Google Play in a couple of minutes."
 >
   <h1>Get JJAY on Android</h1>
   <p class="lede">
     JJAY for Android is free and in early access. Until it’s public on Google Play, Google asks you
-    to join our list first. It takes two taps.
+    to join our list first. It takes a couple of minutes.
   </p>
 
   <ol class="beta-steps">
@@ -68,9 +68,14 @@ const steps = [
 
   <h2>Not working?</h2>
   <p>
-    If Google Play says the app isn’t available, make sure you joined the list with the same Google
-    account your phone uses, then wait a few minutes and try step 2 again. You need Android 7 or
-    newer. Still stuck? Email <a href="mailto:support@jjayapp.com">support@jjayapp.com</a>.
+    Right after you become a tester, Google Play can say “Can’t download” or “The item you were
+    attempting to purchase could not be found.” That’s Google still adding you, and it can take up to
+    an hour. Don’t tap Leave the program. Wait, then open step 2 again and tap Install.
+  </p>
+  <p>
+    If it still says the app isn’t available, make sure you joined the list with the same Google
+    account your Play Store uses. You need Android 7 or newer. Still stuck? Email
+    <a href="mailto:support@jjayapp.com">support@jjayapp.com</a>.
   </p>
 </Base>
 
