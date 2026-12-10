@@ -10,7 +10,7 @@
 
 import { createRequire } from 'node:module';
 
-// require() so Vercel's file tracer bundles the JSON with the function.
+// The file tracer doesn't follow this require; vercel.json's includeFiles ships it.
 const snapshot = createRequire(import.meta.url)('../src/data/stats.json');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://cimbjzqcqkaenxgufhwi.supabase.co';
