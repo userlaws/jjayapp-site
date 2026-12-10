@@ -1,0 +1,117 @@
+---
+// Homepage band with the headline numbers. Renders the snapshot in
+// src/data/stats.json at build time, then swaps in live values from
+// /api/stats when that answers (see the script at the bottom).
+import stats from '../../data/stats.json';
+import { roundedPlus, exact } from '../../lib/stats';
+
+const tiles = [
+  { key: 'students', value: roundedPlus(stats.live.students), label: 'John Jay students signed up', fmt: 'plus' },
+  { key: 'store:appStoreFirstTimeDownloads', value: roundedPlus(stats.store.appStoreFirstTimeDownloads), label: 'App Store downloads', fmt: 'plus' },
+  { key: 'professors', value: exact(stats.live.professors), label: 'professors with ratings and stats', fmt: 'exact' },
+  { key: 'rmp_ratings_summarized', value: roundedPlus(stats.live.rmp_ratings_summarized), label: 'student ratings summarized', fmt: 'plus' },
+];
+---
+
+<section class="numbers" aria-labelledby="numbers-title">
+  <div class="section-head">
+    <h2 id="numbers-title">By the numbers</h2>
+    <p class="section-lede">Real counts from the app and the App Store.</p>
+  </div>
+  <ul class="numbers-grid">
+    {
+      tiles.map((t) => (
+        <li class="numbers-tile">
+          <span class="numbers-value" data-stat={t.key} data-fmt={t.fmt}>
+            {t.value}
+          </span>
+          <span class="numbers-label">{t.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="numbers-more"><a href="/numbers">See all the numbers →</a></p>
+</section>
+
+<script>
+  import { roundedPlus, exact } from '../../lib/stats';
+
+  const refresh = async () => {
+    try {
+      const res = await fetch('/api/stats');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.source !== 'live') return;
+      document.querySelectorAll<HTMLElement>('.numbers [data-stat]').forEach((el) => {
+        const [scope, key] = el.dataset.stat!.includes(':') ? el.dataset.stat!.split(':') : ['live', el.dataset.stat!];
+        const value = data[scope]?.[key];
+        if (typeof value !== 'number') return;
+        el.textContent = el.dataset.fmt === 'plus' ? roundedPlus(value) : exact(value);
+      });
+    } catch {
+      // keep the build-time snapshot
+    }
+  };
+  void refresh();
+</script>
+
+<style>
+  .numbers {
+    margin-top: 72px;
+  }
+
+  .numbers-grid {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .numbers-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 22px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 0.5px solid var(--home-hairline);
+    box-shadow: var(--shadow-card);
+  }
+
+  .numbers-value {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    font-weight: 780;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--home-blue);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .numbers-label {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--text-secondary);
+  }
+
+  .numbers-more {
+    margin: 20px 0 0;
+    text-align: center;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .numbers-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 420px) {
+    .numbers-tile {
+      padding: 20px 18px;
+    }
+  }
+</style>
