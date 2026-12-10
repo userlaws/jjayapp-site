@@ -5,9 +5,11 @@ import AppStoreButton from '../AppStoreButton.astro';
 import AndroidBetaBadge from '../AndroidBetaBadge.astro';
 import { icons } from './features';
 
-// Real capture of the Today tab from the app running in the iOS Simulator
-// (644×1400 PNG in public/screenshots). Replace the file, rebuild, done —
-// a neutral skeleton stands in if it's missing.
+// Real captures of the Today tab: today-android.png (Android emulator, the Play
+// listing shot, 720×1280) in an Android-style phone for Android and desktop visitors,
+// today.png (iOS Simulator, 644×1400) in the iPhone frame for iPhones. Only the
+// visible one loads (the other is display:none + lazy). A skeleton stands in if
+// today.png is missing.
 const heroShot = fs.existsSync(path.join(process.cwd(), 'public/screenshots/today.png'));
 
 // Floating callouts around the phone — each one is a thing the Today tab really shows.
@@ -47,15 +49,18 @@ const callouts = [
       JJAY is now on Android
       <span class="android-news-cta"><span class="android-news-cta-words">Get early access </span><span aria-hidden="true">→</span></span>
     </a>
-    <p class="eyebrow fade-up">Classes <span aria-hidden="true">•</span> Events <span aria-hidden="true">•</span> Campus <span aria-hidden="true">•</span> All together</p>
+    <p class="eyebrow fade-up">
+      <span class="v-android">Now on Android <span aria-hidden="true">•</span> Also on iPhone</span>
+      <span class="v-ios">Classes <span aria-hidden="true">•</span> Events <span aria-hidden="true">•</span> Campus <span aria-hidden="true">•</span> All together</span>
+    </p>
     <h1 id="hero-title" class="fade-up" style="animation-delay: 40ms">
-      Everything John Jay,<br /><span class="accent">in one place.</span>
+      Everything John Jay,<br /><span class="accent v-android">now on Android.</span><span class="accent v-ios">in one place.</span>
     </h1>
     <p class="lede fade-up" style="animation-delay: 80ms">
-      JJAY is a student-built companion app for John Jay students that puts useful campus
-      information in one place. Browse classes and professors, discover campus events, check
-      building and facility information, keep track of important deadlines, and quickly see what’s
-      happening around campus.
+      JJAY is a free, student-built companion app for John Jay students, now on Android and
+      iPhone. Browse classes and professors, discover campus events, check building and facility
+      information, keep track of important deadlines, and quickly see what’s happening around
+      campus.
     </p>
     <div class="hero-actions fade-up" style="animation-delay: 120ms">
       <div class="hero-badges">
@@ -97,17 +102,29 @@ const callouts = [
     <div class="glow"></div>
     <div class="phone">
       <div class="phone-screen">
+        <span class="punch-hole v-android" />
         {
           heroShot ? (
-            <img
-              class="phone-img"
-              src="/screenshots/today.png"
-              alt=""
-              width="644"
-              height="1400"
-              fetchpriority="high"
-              decoding="async"
-            />
+            <>
+              <img
+                class="phone-img v-android"
+                src="/screenshots/today-android.png"
+                alt=""
+                width="720"
+                height="1280"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <img
+                class="phone-img v-ios"
+                src="/screenshots/today.png"
+                alt=""
+                width="644"
+                height="1400"
+                loading="lazy"
+                decoding="async"
+              />
+            </>
           ) : (
             <div class="shot-skeleton">
               <span class="sk-island" />
@@ -621,5 +638,52 @@ const callouts = [
     .callout-classes {
       top: 66%;
     }
+  }
+
+  /* ----------------------- Android vs iPhone version ----------------------- */
+  /* Android phones and desktops see the Android version; iPhones (html.is-ios) the
+     original. Kept last so these win over the display rules above. */
+  .v-ios {
+    display: none;
+  }
+
+  :global(.is-ios) .v-ios {
+    display: inline;
+  }
+
+  :global(.is-ios) .phone-img.v-ios {
+    display: block;
+  }
+
+  :global(.is-ios) .v-android {
+    display: none;
+  }
+
+  .eyebrow > .v-android,
+  .eyebrow > .v-ios {
+    margin-inline: 0;
+  }
+
+  /* Android-style phone: taller 9:16 screen, tighter corners, punch-hole camera */
+  :global(html:not(.is-ios)) .phone {
+    padding: 1.9cqi;
+    border-radius: 8cqi;
+  }
+
+  :global(html:not(.is-ios)) .phone-screen {
+    aspect-ratio: 1080 / 1920;
+    border-radius: 6.2cqi;
+  }
+
+  .punch-hole {
+    position: absolute;
+    z-index: 1;
+    top: 0.55cqi;
+    left: 50%;
+    width: 2.2cqi;
+    height: 2.2cqi;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #0e0e11;
   }
 </style>

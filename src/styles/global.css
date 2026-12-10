@@ -540,17 +540,21 @@ a {
   }
 }
 
-/* Android visitors (html.is-android, set in Base.astro) get an Android header
-   button in place of the App Store one. */
+/* The header button leads with Android (the new release); iPhones and iPads
+   (html.is-ios, set in Base.astro) get the App Store button instead. */
+.pill-ios {
+  display: none;
+}
+
 .pill-android {
-  display: none;
-}
-
-.is-android .pill-ios {
-  display: none;
-}
-
-.is-android .pill-android {
   display: inline-flex;
   white-space: nowrap;
+}
+
+.is-ios .pill-ios {
+  display: inline-flex;
+}
+
+.is-ios .pill-android {
+  display: none;
 }
