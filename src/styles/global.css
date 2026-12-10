@@ -539,3 +539,18 @@ a {
     transform: none;
   }
 }
+
+/* Android visitors (html.is-android, set in Base.astro) get an Android header
+   button in place of the App Store one. */
+.pill-android {
+  display: none;
+}
+
+.is-android .pill-ios {
+  display: none;
+}
+
+.is-android .pill-android {
+  display: inline-flex;
+  white-space: nowrap;
+}
