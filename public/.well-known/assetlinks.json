@@ -4,7 +4,11 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.jjay.campus",
-      "sha256_cert_fingerprints": ["REPLACE_WITH_RELEASE_SHA256"]
+      "sha256_cert_fingerprints": [
+        "9C:E9:30:41:08:BF:A1:B2:6E:5D:ED:F9:FE:E5:FF:ED:23:4B:BD:66:28:D4:B4:FD:A4:7D:FE:0B:AE:26:EF:8D",
+        "40:87:0C:B6:B5:DA:7D:B7:57:25:18:12:46:67:6B:76:58:C5:CF:FC:56:D8:5D:F3:61:7C:13:3F:E6:BD:13:88",
+        "EE:13:EA:37:B8:EB:21:2E:3B:87:95:75:44:1B:D8:35:3C:69:CE:AA:2B:F9:C0:F9:C7:B7:F6:BD:93:52:C7:7B"
+      ]
     }
   }
 ]
