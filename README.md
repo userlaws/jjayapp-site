@@ -89,12 +89,15 @@ The home page uses two kinds of app imagery:
   profile entry in `src/components/home/features.ts` and add the import back to
   `FeatureShowcase.astro` to restore it.
 
-## ⚠️ `assetlinks.json` placeholder
+## `assetlinks.json` (Android App Links)
 
-`public/.well-known/assetlinks.json` contains a placeholder certificate fingerprint
-(`REPLACE_WITH_RELEASE_SHA256`). **It must be replaced with the real release-signing SHA-256
-fingerprint before any Android release ships.** Until then Android App Links will not verify —
-which is fine, because there is no Android app yet.
+`public/.well-known/assetlinks.json` lets the Android app open `https://jjayapp.com/auth/*` links.
+It lists the SHA-256 fingerprints of every Play **app signing** key, in this order: the current
+classical key, the current post-quantum key, and the previous key (first used Dec 8, 2026).
+
+They come from Play Console → App signing → **Copy all certificate fingerprints**. Don't use the
+"Digital Asset Links JSON" snippet on that page: on Dec 12, 2026 it listed only the previous key.
+If the signing key changes again, add the new fingerprint and keep the old ones.
 
 The iOS counterpart, `public/.well-known/apple-app-site-association`, is real and live (team
 `59W2RJLQCM`, bundle `com.jjay.campus`, paths `/auth/*`). `vercel.json` forces its
